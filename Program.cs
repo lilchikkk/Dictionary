@@ -1,32 +1,48 @@
-﻿namespace Dictionary
+﻿using System.Xml.Linq;
+
+namespace MinMaxSum
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Dictionary ja foreach");
+            Console.WriteLine("List numbers");
+            int[] numbers = new int[10] { 2, 24, 6, 67, 3, 9, 10, 52, 88, 14};
+            Console.WriteLine(numbers.Max());
+            //min
+            Console.WriteLine(numbers.Min());
+            //sum
+            Console.WriteLine(numbers.Sum());
+            //average
+            Console.WriteLine(numbers.Average());
 
-            //var on muutuja
-            var domains = new Dictionary<string, string>()
-            {
-                { "fi", "Finland" },
-                { "se", "Sweden"},
-                { "de", "Germany" },
-                { "fr", "France"},
-                { "es", "Spain" },
 
-            };
-            //kasutate foreachi ja juurde tuleb lisada kolmas riida
-            int i = 1;
-            foreach (var domain in domains)
+            Console.WriteLine("----------------");
+            Console.WriteLine("sorteerib nubrid alates väiksemast suuremani");//kasutama Array ja Sort ning foreachi
+            Array.Sort(numbers);
+            foreach (int i in numbers)
             {
-                Console.WriteLine($"{domain.Key} - {domain.Value} - {i}");
-                i++;
+                Console.WriteLine(i);
             }
-               
-              
-                
-            
+
+            //sorteerib numbrid alates suuremast väiksemani
+            Array.Sort(numbers);
+            Array.Reverse(numbers);
+            foreach (int i in numbers)
+            {
+                Console.WriteLine(i);
+            }
+            Console.WriteLine("----------------");
+
+
+            //kasutate binarySearch-i
+            //kirjuta lühidalt, mis see tähendab
+            Console.WriteLine(Array.BinarySearch(numbers,5));
+
+            //Binary search tähendab, et** otsitakse elementi
+            //sorteeritud andmestikust * *, jagades otsinguala iga
+            //sammuga pooleks, kuni element leitakse või selgub, et seda pole.
+
         }
     }
 }
